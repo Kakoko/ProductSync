@@ -1,0 +1,138 @@
+﻿@model ProductSync.Web.Models.ViewModels.BenchmarkViewModel
+@{
+    ViewData["Title"] = Model.PageTitle;
+}
+ 
+<div class="page-header">
+    <a asp-controller="Benchmark" asp-action="Index"
+       class="back-link">← Back to Benchmarks</a>
+    <h1>@Model.PageTitle</h1>
+    <p class="subtitle">@Model.Description</p>
+</div>
+@if (Model.ErrorMessage != null)
+{
+    <div class="alert alert-danger">
+        <strong>Benchmark Error:</strong> @Model.ErrorMessage
+    </div>
+}
+ 
+@if (Model.HasResults)
+{
+    <!-- WINNER BANNER -->
+    <div class="winner-banner">
+        @if (Model.SpeedupFactor >= 2)
+        {
+            <div class="winner-stat">
+                <span class="winner-number">
+                    @Model.SpeedupFactor
+                    <span class="winner-x">×</span>
+                </span>
+                <span class="winner-label">Faster with EF Extensions</span>
+            </div>
+        }
+    </div>
+ 
+    <!-- SIDE-BY-SIDE RESULT CARDS -->
+    <div class="results-grid">
+ 
+        <!-- RAW EF RESULT -->
+        <div class="result-card result-raw">
+            <div class="result-header">
+                <span class="result-badge raw">Raw EF Core</span>
+                <h3>@Model.RawEFResult!.Approach</h3>
+            </div>
+            <div class="result-metrics">
+                <div class="metric">
+                    <div class="metric-value">
+                        @Model.RawEFResult.ElapsedFormatted
+                    </div>
+                    <div class="metric-label">Time Elapsed</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">
+                        @Model.RawEFResult.RecordCount.ToString("N0")
+                    </div>
+                    <div class="metric-label">Records</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">
+                        @Model.RawEFResult.MemoryFormatted
+                    </div>
+                    <div class="metric-label">Memory Delta</div>
+                </div>
+            </div>
+            <div class="result-bar-container">
+                <div class="result-bar result-bar-raw"
+                     style="width: 100%">
+                    @Model.RawEFResult.ElapsedMs ms
+                </div>
+            </div>
+        </div>
+ 
+        <!-- EF EXTENSIONS RESULT -->
+        <div class="result-card result-bulk">
+            <div class="result-header">
+                <span class="result-badge bulk">EF Extensions</span>
+                <h3>@Model.BulkEFResult!.Approach</h3>
+            </div>
+            <div class="result-metrics">
+                <div class="metric">
+                    <div class="metric-value highlight">
+                        @Model.BulkEFResult.ElapsedFormatted
+                    </div>
+                    <div class="metric-label">Time Elapsed</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">
+                        @Model.BulkEFResult.RecordCount.ToString("N0")
+                    </div>
+                    <div class="metric-label">Records</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value highlight">
+                        @Model.BulkEFResult.MemoryFormatted
+                    </div>
+                    <div class="metric-label">Memory Delta</div>
+                </div>
+            </div>
+            @{
+                double barWidth = Model.RawEFResult.ElapsedMs > 0
+                    ? Math.Max(5,
+                        (double)Model.BulkEFResult.ElapsedMs
+                        / Model.RawEFResult.ElapsedMs * 100)
+                    : 5;
+            }
+            <div class="result-bar-container">
+                <div class="result-bar result-bar-bulk"
+                     style="width: @barWidth%">
+                    @Model.BulkEFResult.ElapsedMs ms
+                </div>
+            </div>
+        </div>
+ 
+    </div>
+    <!-- SPONSOR NOTE -->
+    <div class="sponsor-note">
+        <p>
+            Entity Framework Extensions is developed and maintained by
+            <strong>ZZZ Projects</strong>.
+            <a href="https://entityframework-extensions.net"
+                   target="_blank">
+                Try it free → entityframework-extensions.net ↗
+            </a>
+        </p>
+    </div>
+ 
+    <!-- ACTION BUTTONS -->
+    <div class="action-row">
+        <a asp-controller="Benchmark" asp-action="Index"
+               class="btn btn-primary">
+            Run Another Benchmark
+        </a>
+        <a asp-controller="Home" asp-action="Index"
+               class="btn btn-secondary">
+            View Dashboard
+        </a>
+    </div>
+ 
+}

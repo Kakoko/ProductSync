@@ -1,0 +1,133 @@
+﻿@{
+    ViewData["Title"] = "Benchmarks";
+}
+ 
+<div class="page-header">
+    <h1>⚡ Benchmark Suite</h1>
+    <p class="subtitle">
+        Each test runs Raw EF Core first, then EF Extensions.
+        Same data. Same machine. Watch the numbers.
+    </p>
+</div>
+ 
+<div class="benchmark-grid">
+ 
+    <div class="benchmark-card">
+        <div class="bench-header">
+            <span class="bench-number">01</span>
+            <h3>BulkInsert</h3>
+        </div>
+        <p>
+            Insert 10,000 products. Raw EF fires one INSERT per row.
+            BulkInsert batches them all in a single round trip.
+        </p>
+        <div class="bench-comparison">
+            <span class="raw-tag">AddRange + SaveChanges</span>
+            <span class="vs">vs</span>
+            <span class="bulk-tag">BulkInsert</span>
+        </div>
+        <form method="post" asp-action="RunInsert"
+              asp-controller="Benchmark">
+            <input type="hidden" name="recordCount" value="10000" />
+            <button type="submit" class="btn btn-primary">
+                ▶ Run Insert Benchmark
+            </button>
+        </form>
+    </div>
+ 
+    <div class="benchmark-card">
+        <div class="bench-header">
+            <span class="bench-number">02</span>
+            <h3>BulkUpdate</h3>
+        </div>
+        <p>
+            Update prices on 10,000 products. Raw EF must load every
+            entity first. BulkUpdate skips the fetch entirely.
+        </p>
+        <div class="bench-comparison">
+            <span class="raw-tag">Fetch → Modify → SaveChanges</span>
+            <span class="vs">vs</span>
+            <span class="bulk-tag">BulkUpdate</span>
+        </div>
+        <form method="post" asp-action="RunUpdate"
+              asp-controller="Benchmark">
+            <input type="hidden" name="recordCount" value="10000" />
+            <button type="submit" class="btn btn-primary">
+                ▶ Run Update Benchmark
+            </button>
+        </form>
+    </div>
+ 
+    <div class="benchmark-card bench-star">
+        <div class="bench-header">
+            <span class="bench-number">⭐</span>
+            <h3>BulkMerge (Upsert)</h3>
+        </div>
+        <p>
+            The real-world pattern. 5,000 updates + 5,000 new inserts.
+            Raw EF needs manual branching. BulkMerge does it in
+            one line.
+        </p>
+        <div class="bench-comparison">
+            <span class="raw-tag">Manual Check → Insert/Update</span>
+            <span class="vs">vs</span>
+            <span class="bulk-tag">BulkMerge</span>
+        </div>
+        <form method="post" asp-action="RunMerge"
+              asp-controller="Benchmark">
+            <input type="hidden" name="recordCount" value="5000" />
+            <button type="submit" class="btn btn-primary">
+                ▶ Run Merge Benchmark
+            </button>
+        </form>
+    </div>
+ 
+    <div class="benchmark-card">
+        <div class="bench-header">
+            <span class="bench-number">04</span>
+            <h3>DeleteFromQuery</h3>
+        </div>
+        <p>
+            Delete all inactive products. Raw EF loads them all into
+            memory first. DeleteFromQuery sends one DELETE SQL
+            statement directly.
+        </p>
+        <div class="bench-comparison">
+            <span class="raw-tag">Fetch → RemoveRange → SaveChanges</span>
+            <span class="vs">vs</span>
+            <span class="bulk-tag">DeleteFromQuery</span>
+        </div>
+        <form method="post" asp-action="RunDelete"
+              asp-controller="Benchmark">
+            <input type="hidden" name="recordCount" value="10000" />
+            <button type="submit" class="btn btn-primary">
+                ▶ Run Delete Benchmark
+            </button>
+        </form>
+    </div>
+ 
+    <div class="benchmark-card">
+        <div class="bench-header">
+            <span class="bench-number">05</span>
+            <h3>IncludeGraph</h3>
+        </div>
+        <p>
+            Insert 5,000 products with their PriceHistory children.
+            IncludeGraph traverses the object graph automatically —
+            up to 80% less memory.
+        </p>
+        <div class="bench-comparison">
+            <span class="raw-tag">AddRange (with navigation)</span>
+            <span class="vs">vs</span>
+            <span class="bulk-tag">BulkInsert + IncludeGraph</span>
+        </div>
+        <form method="post" asp-action="RunIncludeGraph"
+              asp-controller="Benchmark">
+            <input type="hidden" name="recordCount" value="5000" />
+            <button type="submit" class="btn btn-primary">
+                ▶ Run IncludeGraph Benchmark
+            </button>
+        </form>
+    </div>
+ 
+</div>

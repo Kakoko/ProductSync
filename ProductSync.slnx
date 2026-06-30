@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ProductSync.Benchmark/ProductSync.Benchmark.csproj" />
+  <Project Path="ProductSync.Data/ProductSync.Data.csproj" />
+  <Project Path="ProductSync.Services/ProductSync.Services.csproj" />
+  <Project Path="ProductSync.Web/ProductSync.Web.csproj" />
+</Solution>

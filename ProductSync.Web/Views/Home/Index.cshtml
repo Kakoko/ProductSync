@@ -1,0 +1,74 @@
+﻿@model ProductSync.Web.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+ 
+<div class="page-header">
+    <h1>ProductSync Dashboard</h1>
+    <p class="subtitle">
+        Real-time database state.
+        Run a benchmark to populate data.
+    </p>
+</div>
+ 
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">
+            @Model.TotalProducts.ToString("N0")
+        </div>
+        <div class="stat-label">Total Products</div>
+    </div>
+    <div class="stat-card stat-green">
+        <div class="stat-number">
+            @Model.ActiveProducts.ToString("N0")
+        </div>
+        <div class="stat-label">Active Products</div>
+    </div>
+    <div class="stat-card stat-red">
+        <div class="stat-number">
+            @Model.InactiveProducts.ToString("N0")
+        </div>
+        <div class="stat-label">Inactive (Delete targets)</div>
+    </div>
+    <div class="stat-card stat-blue">
+        <div class="stat-number">
+            @Model.TotalPriceHistoryRecords.ToString("N0")
+        </div>
+        <div class="stat-label">Price History Records</div>
+    </div>
+</div>
+ 
+<div class="section-header">
+    <h2>Quick Actions</h2>
+</div>
+ 
+<div class="action-grid">
+    <a asp-controller="Benchmark" asp-action="Index"
+           class="action-card">
+        <div class="action-icon">🏁</div>
+        <div class="action-title">Run Benchmarks</div>
+        <div class="action-desc">
+            Compare Raw EF Core vs EF Extensions
+        </div>
+    </a>
+    <div class="action-card">
+        <div class="action-icon">💾</div>
+        <div class="action-title">Average Price</div>
+        <div class="action-desc">@Model.AveragePrice.ToString("C2")</div>
+    </div>
+</div>
+ 
+<div class="section-header">
+    <h2>Database Control</h2>
+</div>
+ 
+<form asp-action="ResetDatabase" asp-controller="Home"
+      method="post"
+      onsubmit="return confirm(
+    'Reset all data? This clears Products and PriceHistory.')">
+    <button type="submit" class="btn btn-danger">
+        🗑️ Reset Database
+    </button>
+</form>
+
+

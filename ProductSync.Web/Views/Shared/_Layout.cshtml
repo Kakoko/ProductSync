@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — ProductSync</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">⚡</span>
+            <span class="brand-name">ProductSync</span>
+            <span class="brand-sub">EF Core vs EF Extensions</span>
+        </div>
+        <div class="nav-links">
+            <a asp-controller="Home" asp-action="Index">Dashboard</a>
+            <a asp-controller="Benchmark" asp-action="Index">Benchmarks</a>
+            <a href="https://entityframework-extensions.net"
+                   target="_blank" class="sponsor-link">
+                Powered by ZZZ Projects ↗
+            </a>
+        </div>
+    </nav>
+ 
+    <main class="main-content">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+        @RenderBody()
+    </main>
+ 
+    <footer class="footer">
+        <p>
+            ProductSync — Built for <strong>Code Unparalleled</strong>
+            · Sponsored by
+            <a href="https://entityframework-extensions.net"
+               target="_blank">ZZZ Projects</a>
+        </p>
+    </footer>
+</body>
+</html>
+
